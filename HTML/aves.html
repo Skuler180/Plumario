@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Plumario · Aves de Chile</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <header class="bg-success text-white">
+        <nav class="container py-2 d-flex align-items-center gap-3 flex-wrap" aria-label="Menú principal">
+            <a class="fs-4 fw-semibold text-white text-decoration-none me-auto" href="#catalogo">Plumario</a>
+            <a class="text-white" href="#bitacora">Bitácora</a>
+            <span id="rol" class="small"></span>
+            <button class="btn btn-outline-light btn-sm" onclick="salir()">Salir</button>
+        </nav>
+    </header>
+    <main>
+        <section class="bg-success-subtle border-bottom" id="catalogo" aria-labelledby="tituloCatalogo">
+            <div class="container py-4 d-flex flex-wrap gap-3 align-items-end justify-content-between">
+                <div>
+                    <h1 id="tituloCatalogo">Aves de Chile</h1>
+                    <p class="mb-0">Explora el catálogo y registra dónde viste cada ave.</p>
+                </div>
+                <div class="col-12 col-sm-5 col-lg-4">
+                    <label for="buscar" class="form-label">Buscar especie</label>
+                    <input type="search" id="buscar" class="form-control" placeholder="Nombre común o científico" oninput="buscarAves()">
+                </div>
+            </div>
+        </section>
+        <div class="container py-4">
+        <section aria-label="Especies del catálogo">
+            <p id="estado" class="small text-secondary" role="status">Consultando NinjasCL…</p>
+            <button id="reintentar" class="btn btn-outline-success btn-sm" onclick="cargarAves()" hidden>Reintentar</button>
+            <div id="tarjetas" class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3"></div>
+            <div class="text-center mt-3"><button id="mas" class="btn btn-outline-success" onclick="verMas()" hidden>Ver más aves</button></div>
+        </section>
+
+        <section id="zonaFormulario" class="border-top mt-4 pt-3" aria-labelledby="tituloFormulario">
+            <h2 id="tituloFormulario" class="h4">Registrar avistamiento</h2>
+            <form id="formulario">
+                <label for="especie" class="form-label">Especie observada</label>
+                <select id="especie" class="form-select mb-3" required></select>
+                <div class="row g-2">
+                    <div class="col-sm-4">
+                        <label for="fecha" class="form-label">Fecha</label>
+                        <input id="fecha" type="date" class="form-control" required>
+                    </div>
+                    <div class="col-sm-8">
+                        <label for="lugar" class="form-label">Lugar</label>
+                        <input id="lugar" class="form-control" maxlength="80" required>
+                    </div>
+                </div>
+                <label for="nota" class="form-label mt-2">Nota (opcional)</label>
+                <input id="nota" class="form-control mb-3" maxlength="250">
+                <button id="guardar" class="btn btn-success" disabled>Guardar avistamiento</button>
+                <button id="cancelar" type="button" class="btn btn-outline-secondary" onclick="limpiarFormulario()" hidden>Cancelar edición</button>
+            </form>
+            <p id="aviso" class="mt-2" role="status"></p>
+        </section>
+
+        <section id="bitacora" class="border-top mt-4 pt-3" aria-labelledby="tituloBitacora">
+            <h2 id="tituloBitacora" class="h4">Mi bitácora</h2>
+            <div id="registros"></div>
+        </section>
+        <footer class="small mt-4"><a href="https://github.com/NinjasCL/chileanbirds-api">Datos e imágenes de NinjasCL</a></footer>
+        </div>
+    </main>
+
+    <template id="tarjetaAve">
+        <div class="col">
+            <article class="card h-100 overflow-hidden">
+                <div class="ratio ratio-4x3 bg-body-tertiary"><img class="object-fit-contain" loading="lazy" alt=""><span class="text-center pt-4 small" hidden>Imagen no disponible</span></div>
+                <div class="card-body d-flex flex-column align-items-start">
+                    <h3 class="h5 mb-1"></h3>
+                    <p class="small mb-1"><i lang="la"></i></p>
+                    <p class="small text-secondary mb-3" lang="en"></p>
+                    <button class="btn btn-outline-success btn-sm mt-auto">Registrar avistamiento</button>
+                </div>
+            </article>
+        </div>
+    </template>
+    <template id="registro">
+        <article class="border-bottom py-2">
+            <h3 class="h6"></h3>
+            <p class="datos mb-1"></p>
+            <p class="nota mb-1"></p>
+            <p class="revision small mb-1"></p>
+            <div class="acciones" hidden>
+                <button class="editar btn btn-sm btn-outline-success">Editar</button>
+                <button class="revisar btn btn-sm btn-outline-secondary">Marcar revisado</button>
+                <button class="eliminar btn btn-sm btn-outline-danger">Eliminar</button>
+            </div>
+        </article>
+    </template>
+    <script src="../JS/aves.js"></script>
+    <script src="../JS/bitacora.js"></script>
+    <script src="../JS/administrador.js"></script>
+</body>
+</html>
